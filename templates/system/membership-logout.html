@@ -1,0 +1,44 @@
+<!--
+  templateType: membership_logout_page
+  isAvailableForNewContent: true
+  label: Membership logout
+  screenshotPath: ../../images/template-previews/membership-logout.png
+-->
+{% if not page_meta.html_title and site_settings.membershipCompanyName %}
+  {% set page_title = site_settings.membershipCompanyName %}
+{% endif %}
+{% set template_css = "../../css/templates/membership.css" %}
+{% extends "../layouts/base.html" %}
+
+{% block header %}
+{% endblock %}
+
+{% block body %}
+<section class="content-wrapper">
+  <div class="membership-page membership-page--centered membership-page--narrow membership-page--spaced">
+
+    {% module "logout_heading"
+      path="@hubspot/rich_text",
+      html={{ "<h1>" ~ template_translations.membership_logout_heading.message ~ "</h1>" }}
+    %}
+
+    {% module "sign_in_button"
+      path="../../modules/button",
+      button_text={{ template_translations.membership_logout_button.message }},
+      button_link={
+        "url": {
+          "type": "EXTERNAL",
+          "href": "/_hcms/mem/login"
+        }
+      }
+    %}
+
+    {% module "logout_description"
+      path="@hubspot/rich_text",
+      extra_classes="logout-description",
+      html={{ "<p>" ~ template_translations.membership_logout_alt.message ~ "</p>" }}
+    %}
+
+  </div>
+</section>
+{% endblock body %}

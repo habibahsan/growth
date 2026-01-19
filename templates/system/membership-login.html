@@ -1,0 +1,43 @@
+<!--
+  templateType: membership_login_page
+  isAvailableForNewContent: true
+  label: Membership login
+  screenshotPath: ../../images/template-previews/membership-login.png
+-->
+{% if not page_meta.html_title and site_settings.membershipCompanyName %}
+  {% set page_title = site_settings.membershipCompanyName %}
+{% endif %}
+{% set template_css = "../../css/templates/membership.css" %}
+{% extends "../layouts/base.html" %}
+
+{% block header %}
+{% endblock %}
+
+{% block body %}
+<section class="content-wrapper">
+  <div class="membership-page membership-page--narrow">
+
+    {% module "login_heading"
+      path="@hubspot/rich_text",
+      html={{ "<h1>" ~ template_translations.member_login_heading.message ~ "</h1><p>" ~ template_translations.member_login_subheading.message ~ "</p>" }}
+    %}
+
+    <div class="form-container">
+      {% member_login "login_form"
+        email_label={{ template_translations.member_login_email.message }},
+        password_label={{ template_translations.member_login_password.message }},
+        remember_me_label={{ template_translations.member_login_remember_me.message }},
+        reset_password_text={{ template_translations.member_login_reset_password.message }},
+        submit_button_text={{ template_translations.member_login_submit.message }},
+        show_password={{ template_translations.member_login_show_password.message }}
+      %}
+    </div>
+
+    {% module "admin_contact"
+      path="@hubspot/rich_text"
+      html={{ "<p>" ~ template_translations.member_login_contact_admin.message ~ "</p>" }}
+    %}
+
+  </div>
+</section>
+{% endblock %}
